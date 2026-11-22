@@ -1485,7 +1485,7 @@ h2 {
 .site-header > .site-nav { order: 1; }
 .site-header > .button-small { order: 2; }
 
-@media (max-width: 980px) {
+@media (max-width: 1120px) {
   .site-header[data-menu-ready] {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto auto;

@@ -71,7 +71,7 @@ const menuToggle = siteHeader?.querySelector(".menu-toggle");
 const siteNavigation = siteHeader?.querySelector(".site-nav");
 
 if (siteHeader && menuToggle && siteNavigation) {
-  const compactNavigation = window.matchMedia("(max-width: 980px)");
+  const compactNavigation = window.matchMedia("(max-width: 1120px)");
   const setMenuOpen = (open) => {
     siteHeader.toggleAttribute("data-menu-open", open);
     menuToggle.setAttribute("aria-expanded", String(open));
