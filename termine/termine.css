@@ -64,7 +64,7 @@
   width: 100%;
   height: clamp(330px, 37vw, 450px);
   object-fit: cover;
-  object-position: 38% 65%;
+  object-position: 50% 35%;
   border-radius: 24px;
 }
 .dates-agenda { border-top: 1px solid var(--line); padding-top: 3rem; }
@@ -147,7 +147,7 @@
 @media (max-width: 760px) {
   .dates-intro { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
   .dates-intro h1 { font-size: clamp(2.6rem, 11vw, 4rem); }
-  .dates-photo img { height: clamp(280px, 70vw, 430px); object-position: 40% 62%; border-radius: 18px; }
+  .dates-photo img { height: clamp(280px, 70vw, 430px); object-position: 50% 35%; border-radius: 18px; }
   .dates-agenda { padding-top: 2rem; }
   .event-row { grid-template-columns: 75px minmax(0, 1fr); gap: 1.25rem; padding-block: 2rem; }
   .date-day { font-size: 2.6rem; }
