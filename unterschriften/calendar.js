@@ -1,9 +1,11 @@
-export const PLAN = Object.freeze({start:'2026-11-02',end:'2026-12-17',holidays:['2026-11-18'],location:'Amt für Statistik und Wahlen, Thomasiusstraße 1, 04109 Leipzig',title:'Geplanter Besuch: Unterstützungsunterschrift für Getu Abraham',description:'Persönliche Planung, keine Terminbuchung beim Amt.\nAusweisdokument mitnehmen.\nUnterzeichnung vom 2. November bis 17. Dezember 2026.\nZimmer 203, 2. Obergeschoss.\nÖffnungszeiten: Montag bis Mittwoch 10–16 Uhr, Donnerstag 13–18 Uhr, Freitag 7–13 Uhr. Feiertage ausgenommen.\nAktuelle Informationen: https://www.leipzig.de/rathaus/wahlen-in-leipzig/kandidieren'});
+export const PLAN = Object.freeze({start:'2026-11-02',end:'2026-12-17',holidays:['2026-11-18'],location:'Amt für Statistik und Wahlen, Thomasiusstraße 1, 04109 Leipzig',title:'Geplanter Besuch: Unterstützungsunterschrift für Getu Abraham',description:'Persönliche Planung, keine Terminbuchung beim Amt.\nAusweisdokument mitnehmen.\nUnterzeichnung vom 2. November bis 17. Dezember 2026.\nZimmer 203, 2. Obergeschoss.\nÖffnungszeiten ab 30. November: Montag und Mittwoch 10–16 Uhr, Dienstag und Donnerstag 10–18 Uhr, Freitag 7–13 Uhr. Feiertage ausgenommen.\nAktuelle Informationen: https://www.leipzig.de/rathaus/wahlen-in-leipzig/kandidieren'});
 export function officeHours(date){
  if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||date<PLAN.start||date>PLAN.end)return null;
  const d=new Date(date+'T12:00:00Z');
  if(!Number.isFinite(d.getTime())||d.toISOString().slice(0,10)!==date||PLAN.holidays.includes(date))return null;
- const w=d.getUTCDay();return w>=1&&w<=3?[600,960]:w===4?[780,1080]:w===5?[420,780]:null;
+ const w=d.getUTCDay();
+ if(date<'2026-11-30')return w>=1&&w<=3?[600,960]:w===4?[780,1080]:w===5?[420,780]:null;
+ return w===1||w===3?[600,960]:w===2||w===4?[600,1080]:w===5?[420,780]:null;
 }
 export function slots(date){const h=officeHours(date);if(!h)return[];const result=[];for(let m=h[0];m+15<=h[1];m+=15)result.push(String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0'));return result;}
 export function visit(date,time){
